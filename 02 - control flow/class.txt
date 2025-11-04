@@ -1,0 +1,72 @@
+Class 2 — Control Flow + “test-first” habits
+Objectives
+
+Use comparisons and boolean logic.
+
+Write branches (if/else, switch) and loops (for, while, do…while).
+
+Start testing tiny units of logic with a simple test harness.
+
+Mini-lesson (skim, then dive into problems)
+
+Comparisons: == != < <= > >= return 0/1.
+
+Boolean ops: && || ! (short-circuit).
+
+If/else: prefer clear conditions over cleverness.
+
+Switch: great for discrete choices; always include default.
+
+Loops:
+
+for (init; cond; step) for counted iteration,
+
+while (cond) for unknown counts,
+
+do { … } while (cond); when the body must run once.
+
+Test harness pattern:
+
+#include <stdio.h>
+#include <assert.h>
+
+int is_even(int x) { return (x % 2) == 0; }
+
+static void test_is_even(void) {
+    assert(is_even(2) == 1);
+    assert(is_even(3) == 0);
+}
+
+int main(void) {
+    test_is_even();
+    // if we get here, tests passed
+    printf("OK\n");
+    return 0;
+}
+
+Practice (new files)
+
+C2-P1 — Min/Max with branches
+Read three ints, print min=<x> max=<y>. Do it with only if/else (no arrays yet).
+
+C2-P2 — FizzBuzz
+Print numbers 1..100, but:
+
+multiples of 3 → Fizz
+
+multiples of 5 → Buzz
+
+both → FizzBuzz
+Otherwise print the number.
+
+C2-P3 — Input validation loop
+Keep prompting until the user enters an integer in [1, 10]. Then print ok: <n>.
+
+C2-P4 — Summation & average
+Read n (1…100), then read n integers, print sum=<s> avg=<mean with 2 decimals>.
+
+C2-P5 — Factorial with while
+Read n (0…12), compute n! as unsigned long. Reject out-of-range with a message.
+
+C2-P6 — Tiny test harness
+Write int is_prime(int n) (return 1/0). Add a test_is_prime() with asserts for {2,3,4,5,9,11,25,29}. In main, run tests, then if tests pass, read a number from stdin and print whether it’s prime.

@@ -1,0 +1,157 @@
+Class 1 — C Foundations (build, run, and the core syntax)
+Objectives
+
+Install/confirm a C compiler on macOS and run a tiny program.
+
+Understand the shape of a C program (main, headers, statements).
+
+Use basic types, variables, expressions, and I/O (printf, scanf).
+
+Write and call simple functions.
+
+What you need (macOS)
+
+Open Terminal and check:
+
+clang --version
+
+
+If it errors, install the Command Line Tools:
+
+xcode-select --install
+
+
+Create a folder for this course, e.g. ~/c-course/cls01.
+
+Minimal C program
+
+Create hello.c:
+
+#include <stdio.h>
+
+int main(void) {
+    printf("hello, c!\n");
+    return 0;
+}
+
+
+Build & run:
+
+clang -Wall -Wextra -Werror -std=c17 hello.c -o hello
+./hello
+
+
+Flags:
+
+-Wall -Wextra -Werror: help you catch mistakes early (we’ll keep them on).
+
+-std=c17: use modern C (compatible with embedded later).
+
+Anatomy quick hits
+
+Header: #include <stdio.h> imports declarations.
+
+Function: int main(void) is the entry point; returns status to OS.
+
+Statement ends with ;.
+
+Expressions combine values with operators (+ - * / %).
+
+Types: int, float, double, char, plus unsigned variants.
+
+Format strings: printf("x=%d\n", x); uses %d, %f, %c, %s, etc.
+
+Practice — do these in separate .c files
+
+Unless noted, compile each with:
+
+clang -Wall -Wextra -Werror -std=c17 file.c -o prog && ./prog
+
+P1 — Warm-up I/O
+
+Write p1.c that prints exactly:
+
+Learning C starts now.
+
+P2 — Variables & arithmetic
+
+p2.c: declare two ints a=17, b=5. Print:
+
+a + b, a - b, a * b, integer division a / b, remainder a % b.
+Label each result clearly on its own line.
+
+P3 — Floating-point division
+
+p3.c: with the same a and b, compute precise division as double (cast as needed) and print with 3 decimals (e.g., %.3f).
+
+P4 — Temperature converter (stdin → stdout)
+
+p4.c: read a Celsius value from stdin (e.g., 23.5) and print Fahrenheit with 1 decimal using the formula F = C * 9/5 + 32.
+Example:
+
+$ echo 23.5 | ./prog
+74.3
+
+P5 — String basics
+
+p5.c: declare a char name[64]. Prompt the user: Name: , read a single word using scanf("%63s", name); then print Hello, <name>!\n.
+
+P6 — Function basics
+
+p6.c: write a function
+
+int max2(int x, int y);
+
+
+Return the larger of the two. In main, read two integers from stdin and print max: <value>.
+
+P7 — Ranges & overflow intuition (no loops yet)
+
+p7.c: print sizeof and estimated min/max for:
+
+int, unsigned int, char, unsigned char
+Assume 2’s complement, 8-bit bytes. Use formulas, not hardcoded numbers:
+
+bits = sizeof(type) * 8
+
+signed min = -(1 << (bits-1))
+
+signed max = (1 << (bits-1)) - 1
+
+unsigned max = ~(0u) shifted/masked appropriately
+(If the compiler warns about shifts, adjust using wider types like long long for intermediate math.)
+
+P8 — Formatting practice
+
+p8.c: print a simple table header and two rows aligned using format widths:
+
+Item        Qty   Price
+apples      7     1.99
+bananas     12    0.39
+
+
+(Hint: % -12s %5d %7.2f style widths.)
+
+Stretch (optional but recommended)
+
+S1 — Triangle area: read base and height as doubles, print area with 2 decimals.
+
+S2 — Digit extraction: read a 3-digit integer like abc and print digits a, b, c using / and % (no strings).
+
+S3 — Function overloading-by-name: Write double mean_ints(int a, int b) (returns average as double) and double mean_doubles(double a, double b); call both and print results.
+
+Turn in
+
+Reply with:
+
+the outputs for P2–P3 using a=17, b=5;
+
+the output for P4 when input is 23.5;
+
+the output for P7 on your machine;
+
+your max2 implementation from P6;
+
+anything that surprised you.
+
+I’ll review, give feedback, and unlock Class 2: Control Flow (branches, loops) + test-driven habits.
